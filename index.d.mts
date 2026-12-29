@@ -1,3 +1,3 @@
-import getAsyncFunction = require('.');
+import getAsyncGeneratorFunction = require('.');
 
-export default getAsyncFunction;
+export default getAsyncGeneratorFunction;

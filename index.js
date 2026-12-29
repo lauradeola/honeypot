@@ -1,40 +1,55 @@
-'use strict';
+/*!
+ * body-parser
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
 
-var test = require('tape');
-var getProto = require('get-proto');
-var semver = require('semver');
+'use strict'
 
-var getAsyncFunction = require('../');
+/**
+ * @typedef {Object} Parsers
+ * @property {Function} json JSON parser
+ * @property {Function} raw Raw parser
+ * @property {Function} text Text parser
+ * @property {Function} urlencoded URL-encoded parser
+ */
 
-test('getAsyncFunction', function (t) {
-	var result = getAsyncFunction();
+/**
+ * Module exports.
+ * @type {Function & Parsers}
+ */
+exports = module.exports = bodyParser
 
-	/* eslint-env browser */
-	if (typeof window === 'undefined' && typeof process !== 'undefined') {
-		t.equal(
-			!!result,
-			semver.satisfies(process.version, '>= 7.6'),
-			'result is present or absent as expected for node ' + process.version
-		);
-	}
+/**
+ * JSON parser.
+ * @public
+ */
+exports.json = require('./lib/types/json')
 
-	t.test('exists', { skip: !result }, function (st) {
-		if (result && getProto) { // TS can't infer `skip`, or that getProto definitely exists if AsyncFunction exists
-			st.equal(typeof result, 'function', 'is a function');
-			st.equal(getProto(result), Function, 'extends Function');
+/**
+ * Raw parser.
+ * @public
+ */
+exports.raw = require('./lib/types/raw')
 
-			return result('a', 'return a')(42).then(function (a) {
-				st.equal(a, 42, 'returns an async function');
-			});
-		}
-		return st.fail('should never get here');
-	});
+/**
+ * Text parser.
+ * @public
+ */
+exports.text = require('./lib/types/text')
 
-	t.test('does not exist', { skip: !!result }, function (st) {
-		st.equal(result, false, 'is false');
+/**
+ * URL-encoded parser.
+ * @public
+ */
+exports.urlencoded = require('./lib/types/urlencoded')
 
-		st.end();
-	});
-
-	t.end();
-});
+/**
+ * Create a middleware to parse json and urlencoded bodies.
+ *
+ * @deprecated
+ * @public
+ */
+function bodyParser () {
+  throw new Error('The bodyParser() generic has been split into individual middleware to use instead.')
+}

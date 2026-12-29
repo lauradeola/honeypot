@@ -1,13 +1,22 @@
-declare namespace getAsyncFunction {
-    type AsyncFunction<T = unknown> = (...args: any[]) => Promise<T>;
+import type { AsyncFunction, AsyncFunctionConstructor } from 'async-function';
 
-    interface AsyncFunctionConstructor extends FunctionConstructor {
-        new <T>(...args: string[]): AsyncFunction<T>;
-        <T>(...args: string[]): AsyncFunction<T>;
-        readonly prototype: AsyncFunction;
+type AGF = AsyncGeneratorFunction;
+
+declare namespace getAsyncGeneratorFunction {
+    interface AsyncGeneratorFunction extends AGF, AsyncFunction {
+        readonly [Symbol.toStringTag]: "AsyncGeneratorFunction";
     }
+    
+    // The constructor for an async generator function, like `(async function*(){}).constructor`
+    interface AsyncGeneratorFunctionConstructor {
+        (...args: string[]): AsyncGeneratorFunction;
+        new (...args: string[]): AsyncGeneratorFunction;
+        readonly prototype: AsyncGeneratorFunction;
+    }
+
+    export type { AsyncGeneratorFunctionConstructor };
 }
 
-declare function getAsyncFunction(): getAsyncFunction.AsyncFunctionConstructor | false;
+declare function getAsyncGeneratorFunction(): getAsyncGeneratorFunction.AsyncGeneratorFunctionConstructor | false;
 
-export = getAsyncFunction;
+export = getAsyncGeneratorFunction;

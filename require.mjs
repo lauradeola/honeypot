@@ -1,5 +1,5 @@
-import getAsyncFunction from './index.js';
+import getAsyncGeneratorFunction from './index.js';
 
-export default getAsyncFunction;
+export default getAsyncGeneratorFunction;
 
-export { getAsyncFunction as 'module.exports' };
+export { getAsyncGeneratorFunction as 'module.exports' };
